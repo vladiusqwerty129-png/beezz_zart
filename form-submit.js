@@ -157,7 +157,7 @@ window.beezzShowFormFeedback = function (form, type, message) {
   window.beezzResetFormSubmit(form);
 };
 
-window.beezzSubmitLead = async function (payload) {
+window.beezzPostLead = async function (payload) {
   const res = await fetch(window.BEEZZ_FORM_ENDPOINT, {
     method: 'POST',
     mode: 'cors',
@@ -173,6 +173,11 @@ window.beezzSubmitLead = async function (payload) {
   if (!data.ok) {
     throw new Error(data.error || 'Submission failed');
   }
+  return data;
+};
+
+window.beezzSubmitLead = async function (payload) {
+  const data = await window.beezzPostLead(payload);
 
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({

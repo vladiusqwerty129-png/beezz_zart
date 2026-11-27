@@ -40,6 +40,9 @@
         s = b.getElementsByTagName(e)[0];
         s.parentNode.insertBefore(t, s);
       })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      if (window.BEEZZ_PIXEL_AUTOCONFIG === false) {
+        window.fbq('set', 'autoConfig', false, META_PIXEL_ID);
+      }
       window.fbq('init', META_PIXEL_ID);
     }
     window.fbq('track', 'PageView');

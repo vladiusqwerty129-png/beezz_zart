@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PPTTJMDX');</script>
+  <!-- End Google Tag Manager -->
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your tattoo, only yours | Beezz_zart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<!--
+  Beezz_zart lead quiz for Meta traffic. Handover build, 2026-11-26.
+  Approved screen by screen by Vlad (see cursor-handover.md next to this file).
+  Integration points for the developer are marked "INTEGRATION". Everything else is final:
+  do not change wording, order, images or layout without Vlad.
+-->
+<style>
+:root{
+  --bg:#0a0a0a; --card:#151515; --card-2:#1e1e1e; --text:#f3f3f3; --muted:#a8a8a8;
+  --line:rgba(255,255,255,.13); --white:#fff; --black:#000;
+  --r-sm:12px; --r-md:18px; --r-lg:24px; --r-pill:50px;
+  --font:'Satoshi','Inter',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body{min-height:100dvh}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+.app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;display:flex;align-items:center;gap:12px}
+.top.hide{visibility:hidden}
+.back{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);flex:none}
+.back.off{visibility:hidden}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--white);transition:width .4s ease}
+
+.screen{flex:1;display:flex;flex-direction:column;animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:31px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+h2{font-size:25px;line-height:1.16;font-weight:700;letter-spacing:-.015em}
+.sub{color:var(--muted);font-size:16px;line-height:1.5;margin-top:8px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
+.body{font-size:17px;line-height:1.55;margin-top:12px;color:#dcdcdc;text-wrap:pretty}   /* pretty: no single word alone on the last line */
+
+/* tiles */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.tile{position:relative;border-radius:var(--r-md);overflow:hidden;background:var(--card);border:1px solid var(--line);text-align:left;display:flex;flex-direction:column;transition:transform .15s ease,border-color .15s ease}
+.tile:active{transform:scale(.98)}
+.tile img{aspect-ratio:3/4;object-fit:cover;width:100%;background:#222}
+.tile.p45 img{aspect-ratio:4/5}
+.tile .lbl{padding:10px 12px 12px;font-weight:600;font-size:15px;line-height:1.3}
+.tile .lbl small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:3px}
+.tile.sel{border-color:var(--white);box-shadow:inset 0 0 0 2px var(--white)}
+.tile.ico{align-items:center;justify-content:center;text-align:center;padding:22px 12px;min-height:150px}
+.tile.ico svg{width:34px;height:34px;margin-bottom:12px}
+.tile.ico .lbl{padding:0}
+.two .tile .lbl{font-size:16px}
+
+/* list options */
+.list{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.opt{min-height:56px;border-radius:14px;background:var(--card);border:1px solid var(--line);padding:14px 16px;text-align:left;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.opt.sel{background:var(--white);color:var(--black);border-color:var(--white)}
+.opt:active{transform:scale(.99)}
+
+.link{margin:14px auto 0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:12px;font-size:15px}
+.link.sel{color:var(--white)}
+
+/* buttons */
+.actions{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:10px}
+.actions.close{margin-top:0}   /* button right under the content, 24px gap like Start (Vlad, 2026-11-26) */
+.btn{height:56px;border-radius:var(--r-pill);font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;padding:0 22px;text-decoration:none}
+.btn.primary{background:var(--white);color:var(--black)}
+.btn.ghost{border:1px solid var(--line-strong,rgba(255,255,255,.4))}
+.btn:active{transform:scale(.99)}
+
+/* review quote (recap) */
+.quote{margin-top:18px;padding:14px 16px;border-left:2px solid var(--white);background:var(--card);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:15px;line-height:1.5;color:#e2e2e2}
+.quote b{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:6px}
+
+/* small round photo: not shown now, kept for the thank-you rollback (see thanks()) */
+.me{display:flex;align-items:center;gap:12px;margin:-26px 0 18px 14px;position:relative}
+.me img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
+.me span{margin-top:26px;font-size:14px;color:var(--muted);line-height:1.35}
+.thanks-photo{margin:20px 0 22px;border-radius:20px;overflow:hidden;aspect-ratio:4/3}
+.thanks-photo img{width:100%;height:100%;object-fit:cover;display:block}
+/* photo upload on the thank-you screen, own idea and cover-up only (layout A, Vlad 2026-11-26) */
+.up-card{display:flex;align-items:center;gap:14px;margin-top:22px;padding:16px;border:1.5px dashed rgba(255,255,255,.45);border-radius:18px;color:#fff;cursor:pointer}
+.up-card.done{border-style:solid;border-color:rgba(255,255,255,.3)}
+.up-card .ic{flex:none;width:44px;height:44px;border-radius:12px;background:#1c1c1c;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.up-card .ic img{width:100%;height:100%;object-fit:cover}
+.up-card b{display:block;font-size:16px;font-weight:600}
+.up-card small{display:block;font-size:13.5px;color:#a8a8a8;margin-top:3px;line-height:1.4;text-wrap:pretty}
+.up-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+/* photo link on the form (option B, Vlad 2026-11-26) */
+.ph-link{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:2px;padding:8px 2px;color:#d6d6d6;font-size:15px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35)}
+.ph-added{display:flex;align-items:center;gap:12px;margin-top:4px;padding:8px;border:1px solid rgba(255,255,255,.2);border-radius:14px}
+.ph-added img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.ph-added b{font-size:15px;font-weight:600;display:block}
+.ph-added small{font-size:13px;color:#a8a8a8}
+.ph-added .more{margin-left:auto;padding:8px 4px;color:#d6d6d6;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.foot{margin-top:14px;text-align:center;color:var(--muted);font-size:13px}
+
+/* recap */
+.rows{margin-top:18px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:14px;padding:13px 16px;border-top:1px solid var(--line);font-size:15px}
+.row:first-child{border-top:0}
+.row span{color:var(--muted)}
+.row b{font-weight:600;text-align:right}
+.steps{list-style:none;counter-reset:s;margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.steps li{counter-increment:s;display:flex;gap:12px;font-size:15px;line-height:1.45;color:#dcdcdc}
+.steps li:before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--white)}
+
+/* form */
+.field{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;color:var(--muted)}
+.field input,.field textarea{background:var(--card);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:14px;font-size:16px;color:var(--text);outline:none}
+.field textarea{min-height:96px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#9a9a9a}
+.field input:focus,.field textarea:focus{border-color:var(--white)}
+.field .hint{font-size:13px;color:var(--muted)}
+.field.err input{border-color:#ff8a8a}
+.field .msg{font-size:13px;color:#ff8a8a;display:none}
+.field.err .msg{display:block}
+.send-err{margin-top:12px;font-size:14px;color:#ff8a8a}
+.btn:disabled{opacity:.6}
+.consent{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
+.ig{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+
+.top.hide{display:none}
+
+/* start screen B (Vlad, 2026-11-26): full-bleed sleeve photo, then FREEHAND (solid) / BLACKWORK (outline)
+   filling the column width, then "Custom made for your body" in a marker hand, straight, 34px.
+   Earlier start screens (4, 4a, 4d) are kept as mock-ups in mockups/2026-11-26-start-screens/. */
+.start{position:relative;padding-top:8px}
+html.grain body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.start-full{position:relative;margin:-8px -16px 0;height:min(44svh,400px);overflow:hidden}
+.start-full img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.start-full::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.15) 0%,rgba(10,10,10,0) 30%,rgba(10,10,10,.35) 62%,var(--bg) 100%)}
+.start-lock{position:relative;z-index:2;margin:-32px 0 0;font-weight:400;letter-spacing:0;text-align:center}   /* -32px: lettering starts on the dark bottom of the photo (Vlad, 2026-11-26) */
+.lk-solid,.lk-out{display:block;font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.95;white-space:nowrap;color:#f3f3f3}
+/* the two words fill the text column: column width = min(screen, 480px) - 32px */
+.lk-solid{font-size:calc((min(100vw,480px) - 32px) * .2721);margin-top:6px}
+.lk-out{font-size:calc((min(100vw,480px) - 32px) * .2245);margin-top:2px;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.85)}
+.lk-script{display:block;font-family:'Mr Dafoe',cursive;font-size:34px;line-height:1.05;letter-spacing:.01em;color:#f3f3f3;white-space:nowrap;margin-top:10px}
+.start .sub{text-align:center;position:relative;z-index:2}
+/* Start (Vlad, 2026-11-26): normal 56px button, only the text 1.5x (16px -> 24px; 48px was far too big).
+   The line under it 16px (was 13px; 20px then 20% smaller). */
+.start-actions .btn{font-size:24px}
+.start-actions .foot{font-size:16px}
+
+.cover-opt{justify-content:flex-start;gap:12px}
+.cover-opt .chev{margin-left:auto;font-size:22px;line-height:1;opacity:.55}
+
+/* short phones and in-app browsers: keep Start on the first screen */
+@media (max-height:740px){
+  .thanks-photo{aspect-ratio:16/9;margin-top:14px}
+  /* plan screen: tighter so Continue fits on 375x667 and 360x640 */
+  .rows{margin-top:12px}
+  .row{padding:8px 16px;font-size:14px}
+  .steps{margin-top:14px;gap:8px}
+  .steps li{font-size:14px}
+  .quote{margin-top:12px;padding:10px 14px}
+  .start-full{height:31svh}
+  .start .sub{font-size:15px;margin-top:6px}
+}
+@media (max-height:640px){
+  .thanks-photo{aspect-ratio:2/1}
+  .start-full{height:31svh}
+  .start .sub{font-size:14px}
+  .actions{padding-top:14px}
+}
+
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PPTTJMDX"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="app">
+  <div class="top" id="top">
+    <button class="back" id="back" aria-label="Back">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  </div>
+  <main id="screen" class="screen" aria-live="polite"></main>
+</div>
+
+<script src="/clarity-config.js?v=1"></script>
+<script>window.BEEZZ_PIXEL_AUTOCONFIG = false;</script>
+<script src="/analytics.js?v=7"></script>
+<script src="/form-submit.js?v=11"></script>
+<script src="/quiz-integration.js?v=1"></script>
+<script>
+(function(){
+const IMG = '/Website Images/';
+const P = n => IMG + n + '.webp';
+// Flash designs shown on a body, chosen by Vlad (2026-11-20, incoming-photos/IMG_6850-6853)
+const PLACE_IMG = {
+  arm:   '/Website Images/quiz/place-arms.webp',
+  legs:  '/Website Images/quiz/place-legs.webp',
+  front: '/Website Images/quiz/place-chest.webp',
+  back:  '/Website Images/quiz/place-back.webp'
+};
+const ARTIST = '/Website Images/quiz/artist-face.webp';
+const IG = 'https://www.instagram.com/beezz_zart/';
+const CONCEPTS = '/flashes.html';   // on the live site: /flashes
+
+const st = { a: {}, cur: 'intro', hist: [], formPhotos: [], leadId: null };
+
+/* INTEGRATION: window.BZQ from quiz-integration.js (see scripts/quiz-handover.md). */
+
+/* ---------- icons ---------- */
+const ICON = {
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/></svg>',
+  either: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>',
+  ig: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+  imgS: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>',
+  img: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>'
+};
+
+/* ---------- labels for the recap ---------- */
+const L = {
+  start: {design:'Help finding an idea', idea:'Your own idea', cover:'Cover an old tattoo', none:'Help finding an idea'},
+  place: {arm:'Arms', legs:'Legs', front:'Chest or stomach', back:'Back', unsure:'Not sure yet'},
+  size: {statement:'Medium piece', big:'Large project', small:'Something small'},
+  budget: {b1:'$750 to $1,500', b2:'$1,500 to $3,000', b3:'$3,000+', notsure:'Not sure yet'},
+  meet: {studio:'At my studio', online:'Online', either:'Either works'}
+};
+
+/* ---------- flow ---------- */
+function flow(){
+  // Structure D only (Vlad, 2026-11-20). B (question + reply screen) removed.
+  return ['intro','d_idea','d_place','size','budget','d_meet','recap','contact','thanks'];
+}
+const QUESTIONS = ['d_idea','d_place','size','budget','d_meet'];
+function questionCount(){ return flow().filter(id => QUESTIONS.includes(id)).length; }
+function startKey(){ // maps the first answer onto the recap label and contact hint keys
+  return {own:'idea', none:'design', cover:'cover'}[st.a.idea] || 'design';
+}
+
+let lock = false, readyAt = 0;   // stops a double tap from answering or skipping the next screen
+function go(id){ st.hist.push(st.cur); st.cur = id; lock = false; render(); window.scrollTo(0,0); }
+function next(){ const f = flow(); const i = f.indexOf(st.cur); go(f[Math.min(i+1, f.length-1)]); }
+function back(){ if (!st.hist.length) return; st.cur = st.hist.pop(); lock = false; render(); window.scrollTo(0,0); }
+function pick(key, val, delay){
+  if (lock) return;
+  lock = true;
+  st.a[key] = val; render(true);
+  setTimeout(next, delay == null ? 260 : delay);
+}
+
+/* ---------- building blocks ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function head(title, sub){ return `<h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}`; }
+function photoTile(key, val, img, label, small, cls){
+  const sel = st.a[key] === val ? ' sel' : '';
+  return `<button class="tile${cls||''}${sel}" data-k="${key}" data-v="${val}">
+    <img src="${img}" alt="" loading="lazy"><span class="lbl">${label}${small ? `<small>${small}</small>` : ''}</span></button>`;
+}
+function iconTile(key, val, icon, label){
+  const sel = st.a[key] === val ? ' sel' : '';
+  return `<button class="tile ico${sel}" data-k="${key}" data-v="${val}">${ICON[icon]}<span class="lbl">${label}</span></button>`;
+}
+function opt(key, val, label){
+  const sel = st.a[key] === val ? ' sel' : '';
+  return `<button class="opt${sel}" data-k="${key}" data-v="${val}">${label}</button>`;
+}
+function link(key, val, label){
+  const sel = st.a[key] === val ? ' sel' : '';
+  return `<button class="link${sel}" data-k="${key}" data-v="${val}">${label}</button>`;
+}
+// Placement (Vlad, 2026-11-20): four options, each a flash shown on a body, plus "Not sure yet"
+function placeScreen(title){
+  const sub = st.a.idea === 'cover'
+    ? 'Freehand lets me draw the new piece right over your old one, so your old tattoo can disappear completely.'   // option C, Vlad 2026-11-26
+    : 'Freehand follows the shape of your body, so every spot gets its own design.';
+  return head(title, sub) +
+    `<div class="grid">
+      ${photoTile('place','arm',PLACE_IMG.arm,'Arms',null,' p45')}
+      ${photoTile('place','legs',PLACE_IMG.legs,'Legs',null,' p45')}
+      ${photoTile('place','front',PLACE_IMG.front,'Chest or stomach',null,' p45')}
+      ${photoTile('place','back',PLACE_IMG.back,'Back',null,' p45')}
+    </div>${link('place','unsure','Not sure yet')}`;
+}
+// Plan screen, step 2, follows the first answer (Vlad, 2026-11-26, option B).
+function sketchStep(){
+  if (st.a.idea === 'none') return 'We find your idea together, then I sketch it onto a photo of your body.';
+  if (st.a.idea === 'cover') return 'I sketch a few ways to cover it onto a photo of your body.';
+  return 'I sketch your idea onto a photo of your body.';
+}
+// Thank-you text follows the first answer (Vlad, 2026-11-26).
+function thanksText(){
+  const first = "I'll text you within 24 hours to set up our free consultation.";   // Vlad, 2026-11-26 (point 13, option A)
+  if (st.a.idea === 'none') return `${first} While you wait, feel free to browse my concepts and save the ones you like.`;
+  if (st.a.idea === 'cover') return `${first} I'll show you a few ways your old tattoo can become the start of something new!`;
+  return `${first} I can't wait to discuss your idea!`;   // own idea
+}
+// Photo upload box (Vlad, 2026-11-26): own idea and cover-up only. Prototype keeps the photos in the page;
+// They are sent right away with BZQ.sendPhotos(), linked to the lead by leadId.
+function uploadBox(){
+  if (st.a.idea === 'none') return '';
+  if ((st.formPhotos || []).length) return '';   // already added a photo on the form (option B, Vlad 2026-11-26)
+  const cover = st.a.idea === 'cover';
+  const title = cover ? 'Add a photo of your old tattoo' : 'Have a sketch or a reference?';
+  const sub = cover ? 'It helps me prepare for our consultation.' : 'Add a photo. It helps me prepare for our consultation.';   // noWidows() keeps "our consultation." together
+  return `<label class="up-card" id="up-card" for="up"><span class="ic" id="up-ic">${ICON.img}</span>
+      <span><b id="up-title">${title}</b><small id="up-sub">${sub}</small></span></label>
+    <input class="up-input" id="up" type="file" accept="image/*" multiple>`;
+}
+// Photo link on the form (option B, Vlad 2026-11-26): a quiet link under the idea field on every path
+// (no-idea people added by Vlad the same day). Cursor: send these photos in the same request as the lead, shrunk in the browser first
+// (for example to 1600px on the long side) so the form does not hang on mobile data.
+function formPhotoField(){
+  return `<div id="phwrap">${formPhotoInner()}</div><input class="up-input" id="fp" type="file" accept="image/*" multiple>`;
+}
+function formPhotoInner(){
+  const ph = st.formPhotos || [];
+  if (!ph.length) {
+    const label = st.a.idea === 'cover' ? 'Add a photo of your old tattoo (optional)' : 'Add a photo (optional)';
+    return `<label class="ph-link" for="fp">${ICON.imgS}<span>${label}</span></label>`;
+  }
+  const t = ph.length === 1 ? 'Photo added' : `${ph.length} photos added`;
+  return `<div class="ph-added"><img src="${ph[0].url}" alt=""><span><b>${t}</b><small>Thank you!</small></span><label class="more" for="fp">Add another</label></div>`;
+}
+function bindFormPhoto(){
+  const fp = document.getElementById('fp');
+  if (!fp) return;
+  fp.addEventListener('change', () => {
+    const files = [...fp.files];
+    if (!files.length) return;
+    st.formPhotos = (st.formPhotos || []).concat(files.map(f => ({ file: f, name: f.name, url: URL.createObjectURL(f) })));
+    fp.value = '';
+    document.getElementById('phwrap').innerHTML = formPhotoInner();
+  });
+}
+function bindUpload(){
+  const input = document.getElementById('up');
+  if (!input) return;
+  input.addEventListener('change', async () => {
+    const files = [...input.files];
+    input.value = '';   // so picking the same file again still counts
+    if (!files.length) return;
+    const title = document.getElementById('up-title'), sub = document.getElementById('up-sub');
+    document.getElementById('up-ic').innerHTML = `<img src="${URL.createObjectURL(files[0])}" alt="">`;
+    title.textContent = 'Sending\u2026'; sub.textContent = '';
+    try {
+      const form = st.a._form || {};
+      const res = await window.BZQ.sendPhotos({ source: 'quiz-photo', leadId: st.leadId, name: st.a.name,
+        phone: form.phone, email: form.email, files });
+      if (res && res.ok === false) throw new Error(res.error || 'Upload failed');
+      st.photosSent = (st.photosSent || 0) + files.length;
+      document.getElementById('up-card').classList.add('done');
+      title.textContent = st.photosSent === 1 ? 'Photo added' : `${st.photosSent} photos added`;
+      sub.textContent = 'Thank you! Tap to add another.';
+    } catch (e) {
+      title.textContent = 'Could not send the photo';
+      sub.textContent = 'Tap to try again.';
+    }
+  });
+}
+function quote(text, name){ return `<div class="quote">"${text}"<b>${name}, client review</b></div>`; }
+const primary = (label, act) => `<button class="btn primary" data-act="${act}">${label}</button>`;
+
+/* ---------- screens ---------- */
+const S = {
+  intro(){
+    // Start screen B (Vlad, 2026-11-26). Earlier 4, 4a and 4d: mockups/2026-11-26-start-screens/
+    const n = questionCount();
+    const sub = `Answer ${n} quick questions. I sketch every idea onto a photo of your body, so you see it before you decide anything.`;
+    return `<div class="start">
+        <div class="start-full"><img src="${P('Projects-2')}" alt="Freehand blackwork sleeve"></div>
+        <h1 class="start-lock"><span class="lk-solid">Freehand</span><span class="lk-out">Blackwork</span><span class="lk-script">Custom made for your body</span></h1>
+        <p class="sub">${sub}</p></div>
+      <div class="actions close start-actions" style="position:relative;z-index:2">${primary('Start', 'next')}<p class="foot">Free first talk. No commitment.</p></div>`;
+  },
+
+  /* ===== structure D: two pictures per question ===== */
+  d_idea(){
+    return head('Do you already have an idea?', "No idea yet? We'll find it together!") +
+      `<div class="grid two">
+        ${photoTile('idea','own','/Website Images/quiz/work-stomach.webp','Yes, I have my own idea')}
+        ${photoTile('idea','none','/Website Images/quiz/flash-sleeve.webp','Not yet, help me find one')}
+      </div>
+      <div class="list" style="margin-top:10px">
+        <button class="opt cover-opt${st.a.idea === 'cover' ? ' sel' : ''}" data-k="idea" data-v="cover"><span>I want to cover an old tattoo</span><span class="chev" aria-hidden="true">›</span></button>
+      </div>`;
+  },
+  d_place(){
+    return placeScreen('Where on the body?');
+  },
+  d_meet(){
+    return head('Where would you like our free first talk?', "Free, no commitment. Pick what's easier for you.") +
+      `<div class="grid two">
+        ${iconTile('meet','studio','pin','At my studio')}
+        ${iconTile('meet','online','video','Online')}
+      </div>${link('meet','either','Either works for me')}`;
+  },
+
+  /* ===== price step, shared ===== */
+  budget(){
+    return head('What budget are you planning for this piece?', 'No wrong answers. A rough range is fine.') +
+      `<div class="list">
+        ${opt('budget','b1','$750 to $1,500')}
+        ${opt('budget','b2','$1,500 to $3,000')}
+        ${opt('budget','b3','$3,000+')}
+        ${opt('budget','notsure','Not sure yet')}
+      </div>`;
+  },
+  size(){
+    return head('How big are you thinking?', "Pick the closest. We'll fine-tune the size together.") +   // Vlad, 2026-11-26 (point 15, option B)
+      `<div class="grid two">
+        ${photoTile('size','statement',P('Projects-5'),'A medium piece','forearm, calf or shoulder')}
+        ${photoTile('size','big',P('Projects-2'),'A large project','sleeve, back or chest')}
+      </div>${link('size','small','Something small')}`;
+  },
+
+  /* ===== shared ending ===== */
+  recap(){
+    const a = st.a, rows = [];
+    rows.push(['Starting point', L.start[startKey()]]);
+    if (a.place) rows.push(['Spot', L.place[a.place]]);
+    if (a.size) rows.push(['Size', L.size[a.size]]);
+    if (a.budget) rows.push(['Budget', L.budget[a.budget]]);
+    if (a.meet) rows.push(['First talk', L.meet[a.meet]]);
+    return `<div class="kicker">Almost done</div><h2>Here's your plan</h2>
+      <div class="rows" data-clarity-mask="true">${rows.map(r => `<div class="row"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}</div>
+      <ol class="steps">
+        <li>I message you to set up our free first talk.</li>
+        <li>${sketchStep()}</li>
+        <li>You see how it looks on you, then decide. No commitment.</li>
+      </ol>
+      ${quote('The result looks even better<br>than I imagined.', 'Emma')}
+      <div class="actions close">${primary('Continue','next')}</div>`;
+  },
+  contact(){
+    // Idea field by first answer (Vlad, 2026-11-26). "design" = no idea yet: a mood question that fits abstract blackwork.
+    const ph = {
+      design:'Bold and heavy, light and flowing, or somewhere in between.',
+      idea:'Describe your idea. Feel free to attach references below.',
+      cover:'Where it is, how big, how dark. Or simply attach a photo below.'
+    }[startKey()];
+    const fieldLabel = { design:'What mood are you after?', idea:'Tell me about your idea', cover:'Tell me about your old tattoo' }[startKey()];
+    return `<h2>Where can I reach you?</h2>
+      <p class="sub">I'll message you to set up our free first talk.</p>
+      <form id="f" novalidate>
+        <div class="field" id="f-name"><label for="name">First name</label><input id="name" autocomplete="given-name" required><span class="msg">Please add your name.</span></div>
+        <div class="field" id="f-phone"><label for="phone">Phone</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(416) 555-1234" required><span class="hint">I'll text you here, so please double-check it.</span><span class="msg">Please check the number. Outside Canada or the US, start with + and the country code.</span></div>
+        <div class="field" id="f-email"><label for="email">Email</label><input id="email" type="email" inputmode="email" autocomplete="email" required><span class="msg">Please check the email.</span></div>
+        <div class="field"><label for="idea">${fieldLabel} <span style="opacity:.7">(optional)</span></label><textarea id="idea" placeholder="${esc(ph)}"></textarea>${formPhotoField()}</div>
+        <p class="consent">You consent to texts from beezz_zart about tattoo services. Reply STOP to unsubscribe. Msg &amp; data rates may apply. By submitting this form, you agree to our <a href="/privacy-policy.html" target="_blank" rel="noopener">privacy policy</a>.</p>
+        <p class="send-err" id="f-send" hidden></p>
+        <div class="actions"><button class="btn primary" type="submit">Get my free consultation</button></div>
+      </form>`;
+  },
+  thanks(){
+    const name = st.a.name ? `, ${esc(st.a.name)}` : '';
+    // Photo C (Vlad, 2026-11-26): the artist drawing freehand on a client's arm, from the Google profile set.
+    // Rollback to the old small round avatar: <div class="me" style="margin:24px 0 18px"><img src="${ARTIST}" alt="The artist"></div>
+    return `<div class="thanks-photo"><img src="Website Images/quiz/thanks-freehand.webp" alt="The artist drawing a design freehand on a client's arm"></div>
+      <h1 data-clarity-mask="true">Thank you${name}.</h1>
+      <p class="body">${thanksText()}</p>
+      ${uploadBox()}
+      <div class="actions close"><a class="btn primary" href="${CONCEPTS}" target="_blank" rel="noopener">Find a concept you'll love</a><a class="btn ghost ig" href="${IG}" target="_blank" rel="noopener">${ICON.ig} Follow me on Instagram</a></div>`;
+  }
+};
+
+/* ---------- qualification (what Meta would get) ---------- */
+// Good lead = everyone who finishes the form, whatever the answers (Vlad, 2026-11-26: "if a lead is bad,
+// he will not finish this form"). The guard below only catches a broken state with no answers.
+function qualify(){
+  const a = st.a, why = [];
+  if (!a.size || !a.budget) why.push('no size or budget answer');
+  return { ok: why.length === 0, why };
+}
+
+/* ---------- keep progress for this browser tab ---------- */
+const KEY = 'bz-quiz-v1';
+function save(){ try { sessionStorage.setItem(KEY, JSON.stringify({a: st.a, cur: st.cur, hist: st.hist})); } catch (e) {} }
+function load(){
+  try {
+    const d = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+    if (d && d.cur && d.cur !== 'thanks' && flow().includes(d.cur)) { st.a = d.a || {}; st.cur = d.cur; st.hist = d.hist || []; }
+  } catch (e) {}
+}
+
+/* No single word alone on the last line (agency rule): glue the last two words of each text block
+   with a non-breaking space. Works in every browser, including older iPhones. h1 is left alone
+   because the thank-you headline carries the person's name. */
+function noWidows(root){
+  root.querySelectorAll('h2,.sub,.body,.lbl,.lbl small,.opt span,.steps li,.quote,.up-card b,.up-card small,.hint,.msg,.consent,.foot').forEach(el => {
+    const nodes = [...el.childNodes].filter(n => n.nodeType === 3 && n.data.trim());
+    const tn = nodes[nodes.length - 1];
+    if (!tn || / \S+\s*$/.test(tn.data)) return;   // already glued: run once only
+    const t = tn.data.replace(/\s+$/, ''), i = t.lastIndexOf(' ');
+    if (i > 0 && t.slice(0, i).trim()) tn.data = t.slice(0, i) + ' ' + t.slice(i + 1) + tn.data.slice(t.length);
+  });
+}
+
+/* ---------- render ---------- */
+const $screen = document.getElementById('screen');
+function render(keepAnim){
+  const f = flow();
+  if (!f.includes(st.cur)) { st.cur = 'intro'; st.hist = []; }
+  $screen.innerHTML = S[st.cur]();
+  noWidows($screen);
+  document.documentElement.classList.toggle('grain', st.cur === 'intro');
+  if (!keepAnim) { $screen.style.animation = 'none'; void $screen.offsetWidth; $screen.style.animation = ''; readyAt = performance.now() + 350; }
+  save();
+  // progress: fast at the start, slower towards the end
+  const idx = f.indexOf(st.cur), end = f.indexOf('thanks');
+  const frac = Math.max(0, Math.min(1, idx / (end - 1)));
+  document.getElementById('bar').style.width = (Math.sqrt(frac) * 100).toFixed(1) + '%';
+  document.getElementById('top').classList.toggle('hide', st.cur === 'intro' || st.cur === 'thanks');
+  document.getElementById('back').classList.toggle('off', !st.hist.length);
+  if (st.cur === 'contact') bindForm();
+  if (st.cur === 'thanks') bindUpload();
+}
+
+$screen.addEventListener('click', e => {
+  const b = e.target.closest('[data-k],[data-act]');
+  if (!b) return;
+  if (performance.now() < readyAt) return;   // ignore taps landing on a screen that just appeared
+  if (lock && !b.dataset.k) return;
+  if (b.dataset.k) return pick(b.dataset.k, b.dataset.v);
+  const act = b.dataset.act;
+  if (act === 'next') { lock = true; return next(); }
+});
+document.getElementById('back').addEventListener('click', back);
+
+function bindForm(){
+  bindFormPhoto();
+  const f = document.getElementById('f');
+  const saved = st.a._form || {};
+  ['name','phone','email','idea'].forEach(id => { const el = f.querySelector('#' + id); if (saved[id]) el.value = saved[id]; });
+  f.addEventListener('input', () => {
+    st.a._form = {name: f.querySelector('#name').value, phone: f.querySelector('#phone').value, email: f.querySelector('#email').value, idea: f.querySelector('#idea').value};
+    save();
+  });
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (f.dataset.sending) return;
+    const name = f.querySelector('#name').value.trim();
+    const rawPhone = f.querySelector('#phone').value.trim();
+    const phone = rawPhone.replace(/\D/g,'');
+    const email = f.querySelector('#email').value.trim();
+    const okName = name.length >= 2;
+    const okPhone = phone.length === 10 || (phone.length === 11 && phone[0] === '1') ||
+      (rawPhone.startsWith('+') && phone.length >= 8 && phone.length <= 15);
+    const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    // Empty and wrong get different messages (Vlad, 2026-11-26, option A)
+    document.querySelector('#f-phone .msg').textContent = rawPhone
+      ? 'Please check the number. Outside Canada or the US, start with + and the country code.'
+      : 'Please add your phone number.';
+    document.querySelector('#f-email .msg').textContent = email ? 'Please check your email.' : 'Please add your email.';
+    noWidows(f);
+    document.getElementById('f-name').classList.toggle('err', !okName);
+    document.getElementById('f-phone').classList.toggle('err', !okPhone);
+    document.getElementById('f-email').classList.toggle('err', !okEmail);
+    if (!(okName && okPhone && okEmail)) return;
+    st.a.name = name;
+    st.leadId = st.leadId || (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+    const typed = f.querySelector('#idea').value.trim();
+    const answers = {
+      starting_point: L.start[startKey()],
+      spot: L.place[st.a.place] || '',
+      size: L.size[st.a.size] || '',
+      budget: L.budget[st.a.budget] || '',
+      first_talk: L.meet[st.a.meet] || ''
+    };
+    const summary = 'Quiz answers: ' + Object.entries(answers).map(([k, v]) => k.replace('_', ' ') + ' = ' + v).join('; ');
+    const payload = {
+      source: 'quiz', leadId: st.leadId, name, phone: rawPhone, email,
+      // answers also go inside "idea", so Mariia sees them even if the endpoint ignores extra fields
+      idea: (typed ? typed + '\n\n' : '') + summary,
+      quiz: answers, qualified: qualify().ok,
+      files: (st.formPhotos || []).map(p => p.file)
+    };
+    const btn = f.querySelector('button[type=submit]'), err = document.getElementById('f-send');
+    f.dataset.sending = '1'; btn.disabled = true; btn.textContent = 'Sending\u2026'; err.hidden = true;
+    try {
+      const res = await window.BZQ.sendLead(payload);
+      if (res && res.ok === false) throw new Error(res.error || 'Submission failed');
+      try { window.BZQ.trackLead(payload); } catch (e2) {}
+      next();
+    } catch (e1) {
+      err.textContent = "Something went wrong and your details weren't sent. Please try again.";
+      err.hidden = false;
+      btn.disabled = false; btn.textContent = 'Get my free consultation'; delete f.dataset.sending;
+    }
+  });
+}
+
+load();
+render();
+// Load the thank-you photo in the background soon after the page opens, so it shows at once at the end
+// and still shows if the connection drops mid-quiz (seen 2026-11-26: a broken photo on the thank-you screen).
+setTimeout(() => { const pre = new Image(); pre.src = '/Website Images/quiz/thanks-freehand.webp'; }, 1500);
+})();
+</script>
+</body>
+</html>
