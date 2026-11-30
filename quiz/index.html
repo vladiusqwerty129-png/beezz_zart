@@ -509,6 +509,31 @@ function noWidows(root){
   });
 }
 
+/* Start screen photo fills the free height: at least 180px, at most 400px. */
+let svhProbe = null;   // 100svh = the height left when every browser bar is showing
+function smallViewportHeight(){
+  if (!svhProbe) {
+    svhProbe = document.createElement('div');
+    svhProbe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none';
+    document.body.appendChild(svhProbe);
+  }
+  return svhProbe.offsetHeight || Infinity;
+}
+function fitStartPhoto(){
+  const ph = document.querySelector('.start-full');
+  if (!ph) return;
+  ph.style.height = '';
+  const vh = Math.min(window.innerHeight, (window.visualViewport && window.visualViewport.height) || Infinity, smallViewportHeight());
+  const last = document.querySelector('#screen .start-actions');
+  if (!last) return;
+  const pad = parseFloat(getComputedStyle(document.querySelector('.app')).paddingBottom) || 28;
+  const free = vh - pad - last.getBoundingClientRect().bottom;
+  const h = ph.getBoundingClientRect().height + free;
+  ph.style.height = Math.round(Math.max(180, Math.min(400, h))) + 'px';
+}
+window.addEventListener('resize', () => { if (st.cur === 'intro') fitStartPhoto(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (st.cur === 'intro') fitStartPhoto(); });
+
 /* ---------- render ---------- */
 const $screen = document.getElementById('screen');
 function render(keepAnim){
@@ -527,6 +552,7 @@ function render(keepAnim){
   document.getElementById('back').classList.toggle('off', !st.hist.length);
   if (st.cur === 'contact') bindForm();
   if (st.cur === 'thanks') bindUpload();
+  if (st.cur === 'intro') fitStartPhoto();
 }
 
 $screen.addEventListener('click', e => {
