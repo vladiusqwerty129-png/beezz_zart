@@ -245,7 +245,7 @@ footer a:hover{color:#fff}
 @media(max-width:480px){footer .wrap{grid-template-columns:1fr;gap:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /* short windows: in-app browsers on phones, small laptops, tablets */
-@media(max-width:640px) and (max-height:740px){.arm{width:60vw;margin-top:-8px}.copy{margin-top:8px}}
+@media(max-width:640px) and (max-height:740px){.hero{padding-top:64px}.arm{width:82vw;margin-top:-46px}.copy{margin-top:-6px}.copy .btn{margin-top:10px}}
 @media(min-width:1000px) and (max-height:720px){.offer br{display:none}.offer{white-space:nowrap}.copy .btn{margin-top:12px}}
 @media(min-width:641px) and (max-width:999px){.hero{min-height:760px}.arm{width:54vw;bottom:-3%}}
 /* phone and tablet: the form comes straight after the heading, so a tap on any button lands on it */
@@ -333,3 +333,20 @@ select:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 
 .err{margin:14px 0 0;padding:12px 14px;border-radius:8px;background:#fbe9e7;color:#9c1f14;font-size:15px}.err[hidden]{display:none}
 .an{position:absolute;top:0;left:0}section:has(>.an){position:relative}
+
+/* big "See all flashes" button under the flashes, home page */
+.flall{margin-top:36px}
+.flband{display:flex;align-items:center;gap:28px;background:var(--white);color:var(--ink);border-radius:8px;padding:16px 32px 16px 16px;transition:background .2s,color .2s}
+.flband:hover{background:var(--red);color:#fff}
+.flband .th{display:flex;gap:6px;flex:none}
+.flband img{display:block;width:84px;height:105px;object-fit:cover;border-radius:4px}
+.flband .t{flex:1;font:400 46px/1.05 var(--disp);text-transform:uppercase}
+.flband svg{width:44px;height:44px;flex:none}
+@media(max-width:640px){
+ .flall{margin-top:16px}
+ .flband{gap:14px;padding:10px 14px 10px 10px}
+ .flband img{width:56px;height:70px}
+ .flband img:nth-child(n+3){display:none}
+ .flband .t{font-size:27px}
+ .flband svg{width:28px;height:28px}
+}
