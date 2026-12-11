@@ -1,0 +1,16 @@
+/* quiz, first screen only: lettering on top, arm below (2026-12-10). Other quiz screens are not affected. */
+.start-full{margin:0 -16px!important;background:none;overflow:visible!important;display:flex;justify-content:flex-end}
+.start-full:after{display:none}
+.start-full img{position:relative;z-index:2;width:100%!important;height:calc(100% + 40px)!important;object-fit:contain!important;object-position:100% 50%!important;margin:-26px 0 0;filter:drop-shadow(-8px 14px 16px rgba(0,0,0,.5))}
+body:has(.start-full){background:#0a0a0a}body:has(.start-full) .app{background:none;position:relative;z-index:1;overflow:hidden}
+body:has(.start-full):before{content:'';position:fixed;top:0;left:50%;width:760px;height:100%;margin-left:-380px;z-index:0;background:radial-gradient(50% 46% at 54% 40%,#7d8284 0,#494d4f 42%,#1a1b1c 78%,rgba(10,10,10,0) 100%)}
+@media(max-height:740px){.start-full img{height:calc(100% + 16px)!important}}
+@media(min-width:481px){.start-full img{height:calc(100% + 16px)!important;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent 99%);mask-image:linear-gradient(90deg,#000 80%,transparent 99%)}}
+.start{padding-top:0!important;display:flex;flex-direction:column}
+.start-lock{display:contents!important;}
+.lk-solid{order:0;margin-top:0!important}
+.lk-out{order:1}
+.start-full{order:2}
+.lk-script{font:400 26px/1.2 Anton,Impact,sans-serif!important;text-transform:uppercase;letter-spacing:.045em!important;text-align:center;order:3;position:relative;z-index:3;margin-top:-10px!important}
+.start .sub{order:4}
+.start{padding-top:18px!important}

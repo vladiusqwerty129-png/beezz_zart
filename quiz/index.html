@@ -182,6 +182,7 @@ html.grain body::after{content:"";position:fixed;inset:0;pointer-events:none;z-i
 }
 
 </style>
+<link rel="stylesheet" href="/assets-2026/quiz-start.css?v=1">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PPTTJMDX"
@@ -381,7 +382,7 @@ const S = {
     const n = questionCount();
     const sub = `Answer ${n} quick questions. I sketch every idea onto a photo of your body, so you see it before you decide anything.`;
     return `<div class="start">
-        <div class="start-full"><img src="${P('Projects-2')}" alt="Freehand blackwork sleeve"></div>
+        <div class="start-full"><img src="/assets-2026/img/quiz-start.webp" alt="Freehand blackwork sleeve"></div>
         <h1 class="start-lock"><span class="lk-solid">Freehand</span><span class="lk-out">Blackwork</span><span class="lk-script">Custom made for your body</span></h1>
         <p class="sub">${sub}</p></div>
       <div class="actions close start-actions" style="position:relative;z-index:2">${primary('Start', 'next')}<p class="foot">Free first talk. No commitment.</p></div>`;
